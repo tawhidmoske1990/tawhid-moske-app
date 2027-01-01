@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14251c">
+<title>Tawhid Moske - Kongsvinger</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ef;color:#24352a;font-family:Arial,sans-serif}
+header{background:#173b2b;color:white;text-align:center;padding:28px 15px}
+.logo{font-size:45px;color:#d8bd79}
+h1{margin:8px;color:#f0d99e}
+header p{margin:5px}
+main{max-width:550px;margin:auto;padding:18px}
+select{padding:11px;border-radius:9px;border:1px solid #aaa;background:white;font-size:16px}
+.date{text-align:center;margin:18px;color:#555}
+h2{color:#24563c;font-size:20px}
+.prayer{display:flex;justify-content:space-between;background:white;padding:16px;margin:9px 0;border-radius:12px;border:1px solid #ddd}
+.time{font-weight:bold;color:#a17a31}
+.note{font-size:13px;color:#777;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:white;border:1px solid #ddd;border-radius:12px;padding:20px 8px;text-align:center}
+.tile span{display:block;font-size:27px;margin-bottom:9px}
+footer{text-align:center;padding:25px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">☪</div>
+<h1>Tawhid Moske</h1>
+<p>Kongsvinger – Norge</p>
+</header>
+<main>
+<div style="text-align:center">
+<select id="lang" onchange="changeLanguage()">
+<option value="ar">العربية</option>
+<option value="no">Norsk</option>
+<option value="en">English</option>
+</select>
+</div>
+<div class="date" id="date"></div>
+<h2 id="heading">مواقيت الصلاة</h2>
+<div class="prayer"><span id="fajr">الفجر</span><b class="time">--:--</b></div>
+<div class="prayer"><span id="dhuhr">الظهر</span><b class="time">--:--</b></div>
+<div class="prayer"><span id="asr">العصر</span><b class="time">--:--</b></div>
+<div class="prayer"><span id="maghrib">المغرب</span><b class="time">--:--</b></div>
+<div class="prayer"><span id="isha">العشاء</span><b class="time">--:--</b></div>
+<p class="note" id="note">سيتم إضافة جدول المسجد الرسمي لاحقاً.</p>
+<h2 id="services">خدمات المسجد</h2>
+<div class="grid">
+<div class="tile"><span>📖</span><b id="quran">القرآن الكريم</b></div>
+<div class="tile"><span>🤲</span><b id="dua">الأدعية والأذكار</b></div>
+<div class="tile"><span>📚</span><b id="lessons">الدروس والمحاضرات</b></div>
+<div class="tile"><span>📢</span><b id="news">إعلانات المسجد</b></div>
+</div>
+</main>
+<footer>© Tawhid Moske – Kongsvinger</footer>
+<script>
+const translations={
+ar:["مواقيت الصلاة","الفجر","الظهر","العصر","المغرب","العشاء","سيتم إضافة جدول المسجد الرسمي لاحقاً.","خدمات المسجد","القرآن الكريم","الأدعية والأذكار","الدروس والمحاضرات","إعلانات المسجد"],
+no:["Bønnetider","Fajr","Dhuhr","Asr","Maghrib","Isha","Moskeens offisielle bønnetider legges til senere.","Moskeens tjenester","Koranen","Dua og dhikr","Undervisning og foredrag","Nyheter fra moskeen"],
+en:["Prayer Times","Fajr","Dhuhr","Asr","Maghrib","Isha","Official mosque timetable will be added later.","Mosque Services","Holy Quran","Duas and Adhkar","Lessons and lectures","Mosque Announcements"]
+};
+const ids=["heading","fajr","dhuhr","asr","maghrib","isha","note","services","quran","dua","lessons","news"];
+function changeLanguage(){
+const lang=document.getElementById("lang").value;
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ids.forEach((id,i)=>document.getElementById(id).textContent=translations[lang][i]);
+document.getElementById("date").textContent=new Date().toLocaleDateString(lang==="no"?"nb-NO":lang==="ar"?"ar":"en-GB",{dateStyle:"full"});
+}
+changeLanguage();
+</script>
+</body>
+</html>
