@@ -5,73 +5,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14251c">
-<title>Tawhid Moske - Kongsvinger</title>
+<title>Tawhid Moske – Kongsvinger</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f5ef;color:#24352a;font-family:Arial,sans-serif}
-header{background:#173b2b;color:white;text-align:center;padding:28px 15px}
-.logo{font-size:45px;color:#d8bd79}
-h1{margin:8px;color:#f0d99e}
-header p{margin:5px}
-main{max-width:550px;margin:auto;padding:18px}
-select{padding:11px;border-radius:9px;border:1px solid #aaa;background:white;font-size:16px}
-.date{text-align:center;margin:18px;color:#555}
+header{background:#14251c;color:white;text-align:center;padding:24px 12px}
+.logo{font-size:38px;color:#d8bd79}
+h1{margin:8px;font-size:24px}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;border-radius:14px;padding:16px;margin:14px 0;border:1px solid #ddd}
 h2{color:#24563c;font-size:20px}
-.prayer{display:flex;justify-content:space-between;background:white;padding:16px;margin:9px 0;border-radius:12px;border:1px solid #ddd}
-.time{font-weight:bold;color:#a17a31}
-.note{font-size:13px;color:#777;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:white;border:1px solid #ddd;border-radius:12px;padding:20px 8px;text-align:center}
-.tile span{display:block;font-size:27px;margin-bottom:9px}
-footer{text-align:center;padding:25px;color:#777;font-size:13px}
+.today{background:#14251c;color:white;text-align:center}
+.today h2{color:#e3c77f}
+.prayers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:#f5f5ef;border-radius:10px;padding:13px;text-align:center}
+.tile strong{display:block;font-size:25px;color:#24563c;margin-top:7px}
+table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+th{background:#14251c;color:white;padding:9px 3px}
+td{padding:8px 2px;border-bottom:1px solid #ddd}
+tr:nth-child(even){background:#eef3e9}
+tr.current{background:#e8d9a9;font-weight:bold}
+.note{font-size:12px;color:#777;text-align:center}
+button{background:#24563c;color:white;border:0;border-radius:8px;padding:11px;font-size:15px}
+footer{text-align:center;padding:25px;color:#777}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">☪</div>
 <h1>Tawhid Moske</h1>
-<p>Kongsvinger – Norge</p>
+<p>Kongsvinger – مسجد التوحيد</p>
 </header>
 <main>
-<div style="text-align:center">
-<select id="lang" onchange="changeLanguage()">
-<option value="ar">العربية</option>
-<option value="no">Norsk</option>
-<option value="en">English</option>
-</select>
+<section class="card today">
+<h2>مواقيت الصلاة اليوم</h2>
+<div id="date"></div>
+<div class="prayers" id="today"></div>
+<p class="note" style="color:#ddd">المواقيت حسب جدول المسجد لشهر يناير 2027</p>
+</section>
+<section class="card">
+<h2>جدول مواقيت الصلاة – يناير 2027</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr>
+<th>التاريخ</th><th>الفجر</th><th>الشروق</th>
+<th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th>
+</tr></thead>
+<tbody id="schedule"></tbody>
+</table>
 </div>
-<div class="date" id="date"></div>
-<h2 id="heading">مواقيت الصلاة</h2>
-<div class="prayer"><span id="fajr">الفجر</span><b class="time">--:--</b></div>
-<div class="prayer"><span id="dhuhr">الظهر</span><b class="time">--:--</b></div>
-<div class="prayer"><span id="asr">العصر</span><b class="time">--:--</b></div>
-<div class="prayer"><span id="maghrib">المغرب</span><b class="time">--:--</b></div>
-<div class="prayer"><span id="isha">العشاء</span><b class="time">--:--</b></div>
-<p class="note" id="note">سيتم إضافة جدول المسجد الرسمي لاحقاً.</p>
-<h2 id="services">خدمات المسجد</h2>
-<div class="grid">
-<div class="tile"><span>📖</span><b id="quran">القرآن الكريم</b></div>
-<div class="tile"><span>🤲</span><b id="dua">الأدعية والأذكار</b></div>
-<div class="tile"><span>📚</span><b id="lessons">الدروس والمحاضرات</b></div>
-<div class="tile"><span>📢</span><b id="news">إعلانات المسجد</b></div>
+</section>
+<section class="card">
+<h2>خدمات المسجد</h2>
+<div class="prayers">
+<div class="tile">📖<strong style="font-size:17px">القرآن الكريم</strong></div>
+<div class="tile">🤲<strong style="font-size:17px">الأذكار والأدعية</strong></div>
+<div class="tile">🎓<strong style="font-size:17px">الدروس والمحاضرات</strong></div>
+<div class="tile">📢<strong style="font-size:17px">إعلانات المسجد</strong></div>
 </div>
+<p class="note">هذه الأقسام واجهات أولية وسيتم تفعيل محتواها لاحقاً.</p>
+</section>
 </main>
-<footer>© Tawhid Moske – Kongsvinger</footer>
+<footer>Al-Tawhid Islamic Center – Kongsvinger</footer>
 <script>
-const translations={
-ar:["مواقيت الصلاة","الفجر","الظهر","العصر","المغرب","العشاء","سيتم إضافة جدول المسجد الرسمي لاحقاً.","خدمات المسجد","القرآن الكريم","الأدعية والأذكار","الدروس والمحاضرات","إعلانات المسجد"],
-no:["Bønnetider","Fajr","Dhuhr","Asr","Maghrib","Isha","Moskeens offisielle bønnetider legges til senere.","Moskeens tjenester","Koranen","Dua og dhikr","Undervisning og foredrag","Nyheter fra moskeen"],
-en:["Prayer Times","Fajr","Dhuhr","Asr","Maghrib","Isha","Official mosque timetable will be added later.","Mosque Services","Holy Quran","Duas and Adhkar","Lessons and lectures","Mosque Announcements"]
-};
-const ids=["heading","fajr","dhuhr","asr","maghrib","isha","note","services","quran","dua","lessons","news"];
-function changeLanguage(){
-const lang=document.getElementById("lang").value;
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-ids.forEach((id,i)=>document.getElementById(id).textContent=translations[lang][i]);
-document.getElementById("date").textContent=new Date().toLocaleDateString(lang==="no"?"nb-NO":lang==="ar"?"ar":"en-GB",{dateStyle:"full"});
+const data=[
+["07:41","09:11","12:21","13:49","15:21","16:51"],
+["07:40","09:10","12:21","13:50","15:22","16:52"],
+["07:40","09:10","12:22","13:51","15:24","16:54"],
+["07:39","09:09","12:22","13:52","15:25","16:55"],
+["07:38","09:08","12:22","13:53","15:27","16:57"],
+["07:37","09:07","12:23","13:54","15:29","16:59"],
+["07:36","09:06","12:23","13:55","15:30","17:00"],
+["07:35","09:05","12:23","13:56","15:32","17:02"],
+["07:34","09:04","12:24","13:57","15:34","17:04"],
+["07:33","09:03","12:24","13:57","15:36","17:06"],
+["07:32","09:02","12:25","14:00","15:38","17:08"],
+["07:31","09:01","12:25","14:01","15:40","17:10"],
+["07:29","08:59","12:25","14:02","15:42","17:12"],
+["07:28","08:58","12:26","14:03","15:44","17:14"],
+["07:27","08:57","12:27","14:05","15:47","17:17"],
+["07:25","08:55","12:27","14:06","15:49","17:19"],
+["07:24","08:54","12:27","14:08","15:51","17:21"],
+["07:22","08:52","12:28","14:09","15:54","17:24"],
+["07:20","08:50","12:28","14:10","15:56","17:26"],
+["07:18","08:48","12:28","14:11","15:57","17:28"],
+["07:17","08:47","12:29","14:13","16:01","17:31"],
+["07:15","08:45","12:29","14:14","16:03","17:33"],
+["07:13","08:43","12:29","14:16","16:06","17:36"],
+["07:11","08:41","12:29","14:17","16:08","17:38"],
+["07:09","08:39","12:30","14:19","16:11","17:41"],
+["07:07","08:37","12:30","14:20","16:13","17:43"],
+["07:05","08:35","12:30","14:22","16:16","17:46"],
+["07:02","08:32","12:30","14:22","16:18","17:48"],
+["07:00","08:30","12:30","14:24","16:21","17:51"],
+["06:58","08:28","12:30","14:25","16:23","17:53"],
+["06:56","08:26","12:30","14:27","16:26","17:56"]
+];
+const names=["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"];
+const tbody=document.getElementById("schedule");
+data.forEach((times,i)=>{
+const tr=document.createElement("tr");
+tr.innerHTML="<td>"+(i+1)+" يناير</td>"+times.map(t=>"<td>"+t+"</td>").join("");
+tbody.appendChild(tr);
+});
+const now=new Date();
+document.getElementById("date").textContent=now.toLocaleDateString("ar",{
+year:"numeric",month:"long",day:"numeric"
+});
+const today=document.getElementById("today");
+if(now.getFullYear()===2027 && now.getMonth()===0){
+const index=now.getDate()-1;
+const tr=tbody.children[index];
+if(tr)tr.classList.add("current");
+today.innerHTML=data[index].map((time,i)=>
+'<div class="tile">'+names[i]+'<strong>'+time+'</strong></div>'
+).join("");
+}else{
+today.innerHTML='<p>جدول يناير 2027 غير مطابق لتاريخ اليوم. يرجى مراجعة جدول المسجد.</p>';
 }
-changeLanguage();
 </script>
 </body>
 </html>
