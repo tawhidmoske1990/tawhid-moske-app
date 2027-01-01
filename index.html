@@ -1,153 +1,97 @@
-
-
-
-<head> <link rel="manifest" href="manifest.webmanifest"> <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101714">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tawhid Moske">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Tawhid Moske – Kongsvinger</title>
+
 <style>
-:root{--bg:#101714;--panel:#1b2721;--gold:#d9bd78;--cream:#f4f0e5;--muted:#b9c1b8}
+:root{--black:#101010;--gold:#d6ad52;--cream:#f7f3e9}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,sans-serif;line-height:1.5}
-header{text-align:center;padding:25px;background:linear-gradient(145deg,#101714,#26372c);border-bottom:1px solid #6f5d32}
-.logo{font-size:38px;color:var(--gold)}
-h1{font-size:23px;color:var(--gold);margin:4px}
-main{max-width:760px;margin:auto;padding:14px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-select,button{font:inherit;border:1px solid #8c7845;border-radius:10px;padding:10px;background:#26372c;color:var(--cream)}
-.card{background:var(--panel);border:1px solid #35443a;border-radius:16px;padding:16px;margin:13px 0}
-h2{color:var(--gold);font-size:19px}
-.grid,nav{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.tile{background:#26372c;border-radius:12px;padding:12px;text-align:center}
-.tile b{display:block;color:var(--gold);font-size:22px}
-nav button{min-height:55px}
-table{width:100%;border-collapse:collapse;min-width:570px;text-align:center;font-size:13px}
-th{background:#344638;color:var(--gold)}
-td,th{padding:8px 4px;border-bottom:1px solid #465247}
-tr:nth-child(even){background:#26372c}
-tr.today{background:#5a4b29;font-weight:bold}
-.panel-content{display:none}
-.panel-content.active{display:block}
-.compass-wrap{text-align:center}
-.compass{width:220px;height:220px;border:3px solid var(--gold);border-radius:50%;margin:15px auto;display:grid;place-items:center;background:radial-gradient(circle,#314438,#17221b);position:relative}
-.needle{font-size:70px;color:var(--gold);transition:transform .2s}
-.kaaba{position:absolute;top:10px;color:var(--gold)}
-.action{background:var(--gold);color:#172019;font-weight:bold}
-.item{padding:12px 0;border-bottom:1px solid #39463d}
-.note,.muted{color:var(--muted);font-size:13px}
-a{color:var(--gold)}
-footer{text-align:center;color:var(--muted);padding:20px}
+body{margin:0;background:var(--cream);color:#222;font-family:Arial,sans-serif}
+header{background:var(--black);color:white;text-align:center;padding:25px 12px;border-bottom:4px solid var(--gold)}
+.logo{width:85px;height:85px;margin:auto;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+.logo svg{width:65px;height:65px}
+h1{font-size:23px;margin:12px 0 5px}
+header p{color:var(--gold);margin:5px}
+.languages{margin-top:15px}
+button{cursor:pointer;font:inherit}
+.languages button{background:var(--gold);color:#111;border:0;border-radius:8px;padding:9px 13px;margin:3px}
+main{max-width:720px;margin:auto;padding:14px}
+.card{background:white;border:1px solid #e7dfce;border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 3px 12px #0000000c}
+h2{color:#805d19;font-size:19px;margin-top:0}
+.prayer{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #eee}
+.prayer:last-child{border:0}
+.today{background:#fbf5e7;border-radius:8px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:var(--black);color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:15px 5px;min-height:95px}
+.tile span{display:block;font-size:27px;margin-bottom:8px}
+#details{display:none}
+.action{background:var(--gold);color:#111;border:0;padding:11px 16px;border-radius:8px;margin-top:8px}
+footer{text-align:center;padding:25px;color:#776b55;font-size:13px}
+[dir="ltr"] .prayer{direction:ltr}
 </style>
 </head>
+
 <body>
 <header>
-<div class="logo">☪</div>
-<h1>Tawhid Moske</h1>
-<p>Kongsvinger – مسجد التوحيد</p>
+<div class="logo">
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 82V39H25V82M75 82V39H88V82" stroke="#d6ad52" stroke-width="5"/>
+<path d="M8 39L18.5 23L29 39M71 39L81.5 23L92 39" stroke="#d6ad52" stroke-width="4" fill="#d6ad52"/>
+<path d="M29 82V53C29 24 71 24 71 53V82" stroke="#d6ad52" stroke-width="5"/>
+<path d="M20 82H80M44 82V66C44 58 56 58 56 66V82" stroke="#d6ad52" stroke-width="5"/>
+</svg>
+</div>
+<h1 id="mosqueName">مسجد التوحيد</h1>
+<p>Tawhid Moske – Kongsvinger</p>
+<div class="languages">
+<button onclick="setLanguage('ar')">العربية</button>
+<button onclick="setLanguage('no')">Norsk</button>
+<button onclick="setLanguage('en')">English</button>
+</div>
 </header>
 
 <main>
-<div class="top">
-<span id="todayDate"></span>
-<select id="language">
-<option value="ar">العربية</option>
-<option value="no">Norsk</option>
-<option value="en">English</option>
-</select>
-</div>
-
 <section class="card">
-<h2>مواقيت الصلاة اليوم</h2>
-<div id="daily" class="grid"></div>
-<p class="note">جدول المسجد لشهر يناير 2027</p>
+<h2 id="prayerTitle">مواقيت الصلاة – يناير 2027</h2>
+<div id="date"></div>
+<div id="prayers"></div>
+<p id="prayerNote">حسب جدول المسجد الرسمي.</p>
 </section>
 
 <section class="card">
-<h2>خدمات المسجد</h2>
-<nav>
-<button data-panel="qibla">🕋 اتجاه القبلة</button>
-<button data-panel="quran">📖 القرآن الكريم</button>
-<button data-panel="adhkar">🤲 الأذكار والأدعية</button>
-<button data-panel="lessons">🎓 الدروس والمحاضرات</button>
-<button data-panel="news">📢 أخبار وإعلانات المسجد</button>
-<button data-panel="notifications">🔔 إعدادات التنبيهات</button>
-</nav>
-</section>
-
-<section id="qibla" class="card panel-content">
-<h2>بوصلة القبلة</h2>
-<div class="compass-wrap">
-<div class="compass">
-<span class="kaaba">🕋</span>
-<div id="needle" class="needle">▲</div>
-</div>
-<strong id="bearing">اضغط لتحديد اتجاه القبلة</strong>
-<p><button class="action" id="locate">تحديد اتجاه القبلة</button></p>
-<p class="note">اسمح بالوصول إلى الموقع وحركة الجهاز. قد تحتاج إلى معايرة البوصلة.</p>
+<h2 id="servicesTitle">خدمات المسجد</h2>
+<div class="grid">
+<button class="tile" onclick="showSection('quran')"><span>📖</span><b id="quranText">القرآن الكريم</b></button>
+<button class="tile" onclick="showSection('azkar')"><span>🤲</span><b id="azkarText">الأذكار والأدعية</b></button>
+<button class="tile" onclick="showSection('lessons')"><span>🎓</span><b id="lessonsText">الدروس والمحاضرات</b></button>
+<button class="tile" onclick="showSection('news')"><span>📢</span><b id="newsText">أخبار وإعلانات</b></button>
+<button class="tile" onclick="showSection('qibla')"><span>🧭</span><b id="qiblaText">اتجاه القبلة</b></button>
 </div>
 </section>
 
-<section id="quran" class="card panel-content">
-<h2>القرآن الكريم</h2>
-<div class="item"><a href="https://quran.com/" target="_blank">فتح القرآن الكريم للقراءة والاستماع</a></div>
-<div class="item"><a href="https://everyayah.com/" target="_blank">استماع إلى التلاوات</a></div>
-<p class="note">روابط خارجية لقراءة القرآن والاستماع إليه.</p>
-</section>
-
-<section id="adhkar" class="card panel-content">
-<h2>الأذكار والأدعية</h2>
-<div class="item">
-<b>سيد الاستغفار</b>
-<p>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.</p>
-<small>صحيح البخاري، حديث 6306.</small>
-</div>
-<div class="item">
-<b>دعاء دخول المسجد</b>
-<p>اللهم افتح لي أبواب رحمتك.</p>
-<small>صحيح مسلم، حديث 713.</small>
-</div>
-<p class="note">تراجع النصوص والتوثيقات من مسؤول المسجد قبل اعتماد النشر.</p>
-</section>
-
-<section id="lessons" class="card panel-content">
-<h2>الدروس والمحاضرات</h2>
-<p>ستضاف الدروس والمحاضرات بعد اعتمادها من إدارة المسجد.</p>
-</section>
-
-<section id="news" class="card panel-content">
-<h2>أخبار وإعلانات المسجد</h2>
-<p>ستضاف إعلانات المسجد هنا بعد اعتمادها من الإدارة.</p>
-</section>
-
-<section id="notifications" class="card panel-content">
-<h2>إعدادات التنبيهات</h2>
-<p>سيتم إعداد إشعارات الصلاة والجمعة وإعلانات المسجد هنا.</p>
-<p class="note">الإشعارات الفعلية عند إغلاق التطبيق تحتاج إلى خدمة Push إضافية، ولم تُفعّل بعد.</p>
+<section class="card" id="details">
+<h2 id="detailTitle"></h2>
+<p id="detailText"></p>
+<button class="action" onclick="closeSection()" id="backText">العودة</button>
 </section>
 
 <section class="card">
-<h2>جدول مواقيت الصلاة – يناير 2027</h2>
-<div style="overflow-x:auto">
-<table>
-<thead>
-<tr>
-<th>التاريخ</th><th>الفجر</th><th>الشروق</th>
-<th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th>
-</tr>
-</thead>
-<tbody id="month"></tbody>
-</table>
-</div>
-<p class="note">المواقيت كما زوّدنا بها المسجد.</p>
+<h2 id="aboutTitle">مسجد التوحيد – Kongsvinger</h2>
+<p id="aboutText">مرحباً بكم في تطبيق مسجد التوحيد. نسأل الله أن يجعله نافعاً للمسلمين.</p>
 </section>
 </main>
 
 <footer>Tawhid Moske – Kongsvinger</footer>
 
 <script>
-const rows=[
+const prayerTimes=[
 ["07:41","09:11","12:21","13:49","15:21","16:51"],
 ["07:40","09:10","12:21","13:50","15:22","16:52"],
 ["07:40","09:10","12:22","13:51","15:24","16:54"],
@@ -181,80 +125,97 @@ const rows=[
 ["06:56","08:26","12:30","14:27","16:26","17:56"]
 ];
 
-const names=["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"];
-const tbody=document.getElementById("month");
+const T={
+ar:{
+prayer:"مواقيت الصلاة – يناير 2027",
+names:["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"],
+note:"حسب جدول المسجد الرسمي.",
+services:"خدمات المسجد",quran:"القرآن الكريم",azkar:"الأذكار والأدعية",
+lessons:"الدروس والمحاضرات",news:"أخبار وإعلانات",qibla:"اتجاه القبلة",
+about:"مسجد التوحيد – كونغسفينغر",
+aboutText:"مرحباً بكم في تطبيق مسجد التوحيد. نسأل الله أن يجعله نافعاً للمسلمين.",
+back:"العودة",
+sections:{
+quran:["القرآن الكريم","قسم القرآن الكريم. قراءة واستماع القرآن يحتاجان إضافة مصادر المصحف والتلاوات."],
+azkar:["الأذكار والأدعية","ستضاف الأذكار والأدعية الموثقة بعد مراجعتها واعتمادها من مسؤول المسجد."],
+lessons:["الدروس والمحاضرات","ستُنشر هنا دروس ومحاضرات المسجد."],
+news:["أخبار وإعلانات","ستُنشر هنا أخبار وإعلانات مسجد التوحيد."],
+qibla:["اتجاه القبلة","يلزم تفعيل الموقع وحساس اتجاه الجهاز واختبار البوصلة على الآيفون."]
+}},
+no:{
+prayer:"Bønnetider – januar 2027",
+names:["Fajr","Soloppgang","Dhuhr","Asr","Maghrib","Isha"],
+note:"I henhold til moskeens offisielle tabell.",
+services:"Moskeens tjenester",quran:"Koranen",azkar:"Dhikr og dua",
+lessons:"Undervisning og foredrag",news:"Nyheter og kunngjøringer",qibla:"Qibla-retning",
+about:"Tawhid Moske – Kongsvinger",
+aboutText:"Velkommen til Tawhid Moskes app. Vi håper den blir nyttig for alle muslimer.",
+back:"Tilbake",
+sections:{
+quran:["Koranen","Koranlesing og lyd krever tilkobling av koran- og lydkilder."],
+azkar:["Dhikr og dua","Godkjente bønner legges til etter religiøs gjennomgang."],
+lessons:["Undervisning og foredrag","Moskeens undervisning publiseres her."],
+news:["Nyheter og kunngjøringer","Nyheter fra moskeen publiseres her."],
+qibla:["Qibla-retning","Posisjon og kompassensor må aktiveres og testes på iPhone."]
+}},
+en:{
+prayer:"Prayer times – January 2027",
+names:["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"],
+note:"According to the mosque's official timetable.",
+services:"Mosque services",quran:"Holy Quran",azkar:"Dhikr and duas",
+lessons:"Lessons and lectures",news:"News and announcements",qibla:"Qibla direction",
+about:"Tawhid Mosque – Kongsvinger",
+aboutText:"Welcome to the Tawhid Mosque app. We hope it benefits the Muslim community.",
+back:"Back",
+sections:{
+quran:["Holy Quran","Quran reading and audio require verified Quran and audio sources."],
+azkar:["Dhikr and duas","Verified supplications will be added after religious review."],
+lessons:["Lessons and lectures","Mosque lessons and lectures will appear here."],
+news:["News and announcements","Mosque news and announcements will appear here."],
+qibla:["Qibla direction","Location and compass sensor access must be enabled and tested on iPhone."]
+}}
+};
 
-rows.forEach((r,i)=>{
-let tr=document.createElement("tr");
-tr.innerHTML="<td>"+(i+1)+" يناير</td>"+r.map(x=>"<td>"+x+"</td>").join("");
-tbody.appendChild(tr);
-});
-
-const now=new Date();
-document.getElementById("todayDate").textContent=
-now.toLocaleDateString("ar-NO",{year:"numeric",month:"long",day:"numeric"});
-
-if(now.getFullYear()===2027 && now.getMonth()===0){
-let i=now.getDate()-1;
-tbody.children[i].classList.add("today");
-document.getElementById("daily").innerHTML=
-rows[i].map((x,j)=>'<div class="tile">'+names[j]+'<b>'+x+'</b></div>').join("");
-}else{
-document.getElementById("daily").innerHTML=
-'<p class="note">الجدول المتوفر حالياً هو جدول يناير 2027 فقط.</p>';
+let lang="ar";
+function render(){
+const t=T[lang];
+document.getElementById("prayerTitle").textContent=t.prayer;
+document.getElementById("prayerNote").textContent=t.note;
+document.getElementById("servicesTitle").textContent=t.services;
+document.getElementById("quranText").textContent=t.quran;
+document.getElementById("azkarText").textContent=t.azkar;
+document.getElementById("lessonsText").textContent=t.lessons;
+document.getElementById("newsText").textContent=t.news;
+document.getElementById("qiblaText").textContent=t.qibla;
+document.getElementById("aboutTitle").textContent=t.about;
+document.getElementById("aboutText").textContent=t.aboutText;
+document.getElementById("backText").textContent=t.back;
+const today=new Date();
+document.getElementById("date").textContent=
+today.getDate()+" / "+(today.getMonth()+1)+" / "+today.getFullYear();
+let day=today.getMonth()===0?today.getDate():1;
+let row=prayerTimes[Math.max(1,Math.min(day,31))-1];
+document.getElementById("prayers").innerHTML=t.names.map((n,i)=>
+`<div class="prayer"><span>${n}</span><strong>${row[i]}</strong></div>`
+).join("");
 }
-
-document.querySelectorAll("nav button").forEach(b=>{
-b.addEventListener("click",()=>{
-document.querySelectorAll(".panel-content").forEach(p=>p.classList.remove("active"));
-let panel=document.getElementById(b.dataset.panel);
-panel.classList.add("active");
-panel.scrollIntoView({behavior:"smooth"});
-});
-});
-
-document.getElementById("language").addEventListener("change",e=>{
-let l=e.target.value;
+function setLanguage(l){
+lang=l;
 document.documentElement.lang=l;
 document.documentElement.dir=l==="ar"?"rtl":"ltr";
-});
-
-function qiblaDirection(lat,lon){
-const kLat=21.4225*Math.PI/180;
-const kLon=39.8262*Math.PI/180;
-const pLat=lat*Math.PI/180;
-const pLon=lon*Math.PI/180;
-const y=Math.sin(kLon-pLon);
-const x=Math.cos(pLat)*Math.tan(kLat)-Math.sin(pLat)*Math.cos(kLon-pLon);
-return (Math.atan2(y,x)*180/Math.PI+360)%360;
+render();
 }
-
-document.getElementById("locate").addEventListener("click",()=>{
-if(!navigator.geolocation){
-document.getElementById("bearing").textContent="الموقع غير مدعوم";
-return;
+function showSection(s){
+const item=T[lang].sections[s];
+document.getElementById("detailTitle").textContent=item[0];
+document.getElementById("detailText").textContent=item[1];
+document.getElementById("details").style.display="block";
+document.getElementById("details").scrollIntoView({behavior:"smooth"});
 }
-document.getElementById("bearing").textContent="جارٍ تحديد الموقع...";
-navigator.geolocation.getCurrentPosition(pos=>{
-let direction=qiblaDirection(pos.coords.latitude,pos.coords.longitude);
-document.getElementById("bearing").textContent="اتجاه القبلة: "+Math.round(direction)+" درجة من الشمال";
-if(window.DeviceOrientationEvent){
-window.addEventListener("deviceorientation",e=>{
-let heading=e.webkitCompassHeading!==undefined?e.webkitCompassHeading:(e.alpha!==null?360-e.alpha:0);
-document.getElementById("needle").style.transform="rotate("+(direction-heading)+"deg)";
-});
+function closeSection(){
+document.getElementById("details").style.display="none";
 }
-},()=>{
-document.getElementById("bearing").textContent="تعذر تحديد الموقع. اسمح بالوصول للموقع من إعدادات Safari.";
-},{enableHighAccuracy:true,timeout:15000});
-});
-</script> 
-  <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
-}
+render();
 </script>
 </body>
 </html>
