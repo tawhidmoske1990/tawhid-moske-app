@@ -1,0 +1,19 @@
+{
+  "name": "Tawhid Moske – Kongsvinger",
+  "short_name": "Tawhid Moske",
+  "description": "تطبيق مسجد التوحيد في كونغسفينغر",
+  "start_url": "/tawhid-moske-app/",
+  "scope": "/tawhid-moske-app/",
+  "display": "standalone",
+  "background_color": "#06452f",
+  "theme_color": "#06452f",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
