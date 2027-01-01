@@ -1,7 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head> <link rel="manifest" href="manifest.webmanifest"> <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101714">
@@ -247,6 +248,13 @@ document.getElementById("needle").style.transform="rotate("+(direction-heading)+
 document.getElementById("bearing").textContent="تعذر تحديد الموقع. اسمح بالوصول للموقع من إعدادات Safari.";
 },{enableHighAccuracy:true,timeout:15000});
 });
+</script> 
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
 </script>
 </body>
 </html>
