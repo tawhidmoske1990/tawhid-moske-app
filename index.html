@@ -190,6 +190,36 @@ document.getElementById("qiblaText").textContent=t.qibla;
 document.getElementById("aboutTitle").textContent=t.about;
 document.getElementById("aboutText").textContent=t.aboutText;
 document.getElementById("backText").textContent=t.back;
+
+document.getElementById("date").textContent="January 2027";
+
+let table="<div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;text-align:center;font-size:13px'>";
+table+="<tr style='background:#101010;color:#d6ad52'><th>اليوم</th>";
+t.names.forEach(n=>table+="<th style='padding:8px'>"+n+"</th>");
+table+="</tr>";
+
+prayerTimes.forEach((row,i)=>{
+table+="<tr style='border-bottom:1px solid #ddd'>";
+table+="<td style='padding:8px'>"+(i+1)+"</td>";
+row.forEach(time=>table+="<td style='padding:8px;white-space:nowrap'>"+time+"</td>");
+table+="</tr>";
+});
+
+table+="</table></div>";
+document.getElementById("prayers").innerHTML=table;
+}
+const t=T[lang];
+document.getElementById("prayerTitle").textContent=t.prayer;
+document.getElementById("prayerNote").textContent=t.note;
+document.getElementById("servicesTitle").textContent=t.services;
+document.getElementById("quranText").textContent=t.quran;
+document.getElementById("azkarText").textContent=t.azkar;
+document.getElementById("lessonsText").textContent=t.lessons;
+document.getElementById("newsText").textContent=t.news;
+document.getElementById("qiblaText").textContent=t.qibla;
+document.getElementById("aboutTitle").textContent=t.about;
+document.getElementById("aboutText").textContent=t.aboutText;
+document.getElementById("backText").textContent=t.back;
 const today=new Date();
 document.getElementById("date").textContent=
 today.getDate()+" / "+(today.getMonth()+1)+" / "+today.getFullYear();
