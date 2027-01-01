@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="55" fill="#06452f"/>
+<rect x="18" y="18" width="476" height="476" rx="42" fill="#d5a52b"/>
+<rect x="30" y="30" width="452" height="452" rx="35" fill="#06452f"/>
+<path d="M256 75 L390 190 V350 H122 V190 Z" fill="#f8f4e9"/>
+<path d="M145 270 V185 Q145 160 170 160 Q195 160 195 185 V270 M317 270 V185 Q317 160 342 160 Q367 160 367 185 V270" fill="#06452f"/>
+<path d="M205 270 V205 Q205 120 256 120 Q307 120 307 205 V270 Z" fill="#06452f"/>
+<path d="M115 270 H397 V365 H115 Z" fill="#06452f"/>
+<path d="M230 365 V315 Q230 280 256 280 Q282 280 282 315 V365" fill="#f8f4e9"/>
+<text x="256" y="420" text-anchor="middle" font-size="39" font-weight="bold" fill="#d5a52b">مسجد التوحيد</text>
+</svg>
